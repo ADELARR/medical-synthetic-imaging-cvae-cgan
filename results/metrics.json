@@ -1,0 +1,61 @@
+{
+  "dataset_source": "Calibrated_ChestXRay_Controlled_Phantom",
+  "train_distribution": {
+    "normal_0": 800,
+    "rare_lesion_1": 160
+  },
+  "test_distribution": {
+    "normal_0": 320,
+    "rare_lesion_1": 80
+  },
+  "training_time_sec": {
+    "CVAE": 17.24,
+    "cGAN": 31.22
+  },
+  "classifiers": {
+    "Baseline_Real_Imbalanced": {
+      "accuracy": 0.865,
+      "precision_rare": 1.0,
+      "recall_rare": 0.325,
+      "f1_rare": 0.4906,
+      "roc_auc": 1.0
+    },
+    "TSTR_CVAE_Only": {
+      "accuracy": 0.9925,
+      "precision_rare": 1.0,
+      "recall_rare": 0.9625,
+      "f1_rare": 0.9809,
+      "roc_auc": 1.0
+    },
+    "TSTR_cGAN_Only": {
+      "accuracy": 0.9975,
+      "precision_rare": 1.0,
+      "recall_rare": 0.9875,
+      "f1_rare": 0.9937,
+      "roc_auc": 1.0
+    },
+    "Real_Plus_CVAE_RareAug": {
+      "accuracy": 0.99,
+      "precision_rare": 0.9872,
+      "recall_rare": 0.9625,
+      "f1_rare": 0.9747,
+      "roc_auc": 0.9989
+    },
+    "Real_Plus_cGAN_RareAug": {
+      "accuracy": 0.9925,
+      "precision_rare": 0.9873,
+      "recall_rare": 0.975,
+      "f1_rare": 0.9811,
+      "roc_auc": 0.9988
+    }
+  },
+  "memorization_check_rmse": {
+    "real_test_vs_train_mean": 0.0476,
+    "real_test_vs_train_min": 0.0443,
+    "cvae_vs_train_mean": 0.0393,
+    "cvae_vs_train_min": 0.0378,
+    "cgan_vs_train_mean": 0.053,
+    "cgan_vs_train_min": 0.047,
+    "exact_copy_detected": false
+  }
+}
