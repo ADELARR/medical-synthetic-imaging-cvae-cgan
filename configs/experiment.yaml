@@ -1,0 +1,34 @@
+project:
+  title: "Génération contrôlée d'images médicales synthétiques (CVAE vs cGAN)"
+  subject_id: 2
+  subgroup: 2
+  members:
+    - "Mohammed Amine KERDAD"
+    - "Mehdi EL GHAZOUANI"
+    - "Achraf EL AYACHI"
+  supervisor: "Pr. Abdoul Nasser Hamidou Soumana"
+
+data:
+  modality: "radiographie_thoracique"
+  dataset_name: "PneumoniaMNIST"
+  image_size: 32
+  channels: 1
+  rare_class_ratio: 0.20   # Déséquilibre contrôlé : classe minoritaire (Lésion/Pneumonie = 1)
+  n_train_normal: 1200
+  n_train_rare: 300
+  n_val: 300
+  n_test: 400
+  seed: 42
+
+training:
+  latent_dim: 24
+  batch_size: 64
+  epochs_cvae: 25
+  epochs_cgan: 30
+  learning_rate: 0.001
+  beta_kl: 0.5             # Pondération KL dans -ELBO = Recon + beta * KL
+  max_vram_gb: 12
+
+evaluation:
+  n_synthetic_aug: 600     # Ajouté UNIQUEMENT au jeu d'entraînement pour rééquilibrer la classe rare
+  memorization_sample: 200 # Vérification distance L2 / Cosinus au plus proche voisin réel
